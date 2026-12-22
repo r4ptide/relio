@@ -1,0 +1,16 @@
+svg#svg{width:100%;height:100%;min-height:420px;display:block;touch-action:none;user-select:none;cursor:grab}
+text{font-family:inherit}
+@keyframes flow{to{stroke-dashoffset:-30}}
+@keyframes beat{50%{opacity:.45}}
+@keyframes ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(2);opacity:0}}
+@keyframes breathe{50%{transform:scale(1.1)}}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+@keyframes march{to{stroke-dashoffset:-44}}
+.flow{stroke-dasharray:10 7;animation:flow .7s linear infinite}
+.beat{animation:beat 1s ease-in-out infinite}
+.mq{animation:march 3s linear infinite}
+.rip,.br,.pop{transform-box:fill-box;transform-origin:center}
+.rip{animation:ripple 1.8s ease-out infinite}
+.rip.b{animation-delay:.9s}
+.br{animation:breathe 1.4s ease-in-out infinite}
+.pop{animation:pop .5s ease-out}

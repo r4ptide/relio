@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signed() { return request.auth != null; }
+    function owns(sid) {
+      return signed() && get(/databases/$(database)/documents/socjogramy/$(sid)).data.owner == request.auth.uid;
+    }
+
+    // kod -> socjogram (sprawdzanie, czy kod jest wolny, to zwykłe get)
+    match /kody/{code} {
+      allow get: if signed();
+      allow create: if signed() && request.resource.data.owner == request.auth.uid;
+      allow delete: if signed() && resource.data.owner == request.auth.uid;
+    }
+
+    // osoby i foldery: czyta każdy, kto zna kod, zapisuje tylko administrator (właściciel)
+    match /socjogramy/{sid} {
+      allow get: if signed();
+      allow create: if signed() && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if signed() && resource.data.owner == request.auth.uid;
+
+      // które konto Google jest którą osobą (jedna osoba = jedno konto)
+      match /czlonkowie/{pid} {
+        allow read: if signed();
+        allow create: if signed() && request.resource.data.uid == request.auth.uid;
+        allow update: if owns(sid);
+        allow delete: if signed() && (resource.data.uid == request.auth.uid || owns(sid));
+      }
+
+      // opinie osoby p{id}: widzi je i zmienia tylko ona sama oraz administrator
+      match /opinie/{pid} {
+        allow read, write: if owns(sid) ||
+          (signed() && get(/databases/$(database)/documents/socjogramy/$(sid)/czlonkowie/$(pid)).data.uid == request.auth.uid);
+      }
+    }
+  }
+}

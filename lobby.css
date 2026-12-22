@@ -1,0 +1,25 @@
+body:not(.in-app) .tools,body:not(.in-app) .app{display:none}
+.cloudbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cloudbar button{padding:6px 12px}
+.codechip{display:inline-flex;gap:8px;align-items:baseline}
+.codechip span{font-size:10px;letter-spacing:.12em;color:var(--mut)}
+.codechip b{letter-spacing:.2em;color:var(--acc);font-size:15px}
+.sname{font-weight:600}
+.role{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--bd);color:var(--mut)}
+.user{display:flex;gap:8px;align-items:center}
+.user img,.gh img{width:30px;height:30px;border-radius:50%}
+.gate{display:none;position:fixed;inset:0;z-index:30;place-items:center;padding:20px;overflow:auto;background:rgba(10,13,19,.92)}
+.gcard{width:min(720px,100%);background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:26px}
+.gcard h1{margin:0 0 6px;font-size:30px;font-weight:700}
+.gcard h2,.gcard h3{margin:0 0 8px}.gcard h4{margin:18px 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.gh{display:flex;align-items:center;gap:12px;margin-bottom:18px}.gh div{flex:1}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.gcols{grid-template-columns:1fr}}
+.gbox{border:1px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.gbox .wide{margin-top:0}
+.codein{text-align:center;letter-spacing:.35em;font-size:22px;font-weight:700;text-transform:uppercase}
+.bigcode{font-size:42px;font-weight:700;letter-spacing:.3em;text-align:center;color:var(--acc);padding:10px 0}
+.gmsg{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:rgba(255,100,120,.1);border:1px solid #7a3b4a;color:#ffd7de}
+.gmsg.ok{background:rgba(80,200,140,.1);border-color:#2f6b50;color:#c9f3dd}
+.okc{color:#5fd7a0}.badc{color:#ff7b8f}
+code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}

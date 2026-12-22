@@ -1,0 +1,18 @@
+:root{--bg:#0e1218;--panel:#161b25;--panel2:#1c2230;--tx:#e7eaf0;--mut:#8b95a8;--bd:#283042;--acc:#6f9cff;--acc-t:#0b1222}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);overflow-x:hidden}
+input,select,button{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;outline:none;transition:border-color .15s,background .15s}
+input,select{width:100%;min-width:0}
+select option{background:var(--panel2)}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(111,156,255,.18)}
+input:disabled{opacity:.45}
+button{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc);background:#232b3d}
+button:disabled{opacity:.4;cursor:not-allowed}
+.pri{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:600}
+.pri:hover:not(:disabled){background:#86adff;border-color:#86adff}
+.wide{width:100%;margin-top:14px}
+.mut{color:var(--mut);font-size:13px}
+label,.lbl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+h2,h3,h4{margin:0}
