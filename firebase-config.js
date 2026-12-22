@@ -1,10 +1,11 @@
 // WKLEJ TUTAJ dane swojego projektu Firebase (Ustawienia projektu → Twoje aplikacje → aplikacja internetowa).
 // Instrukcja krok po kroku jest w pliku README.md.
 var SG_FIREBASE_CONFIG = {
-  apiKey: "WKLEJ_TUTAJ",
-  authDomain: "twoj-projekt.firebaseapp.com",
-  projectId: "twoj-projekt",
-  storageBucket: "twoj-projekt.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "0:000000000000:web:0000000000000000"
+  apiKey: "AIzaSyCyHEh32SrCZkgPk9aBKEXNxvfDhmOu2CI",
+  authDomain: "relio-c46d0.firebaseapp.com",
+  projectId: "relio-c46d0",
+  storageBucket: "relio-c46d0.firebasestorage.app",
+  messagingSenderId: "967057700054",
+  appId: "1:967057700054:web:d856756dfbcb5e104a4577",
+  measurementId: "G-4S871C3RTW"
 };
